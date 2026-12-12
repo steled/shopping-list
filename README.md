@@ -195,14 +195,13 @@ All API endpoints require an authenticated session (cookie set at login).
 
 This project uses [Conventional Commits](https://www.conventionalcommits.org/) and automated semantic versioning.
 
-Pushing to `main` automatically determines the next version and creates a tag:
+Pushing to `main` creates a new version tag when code, image or chart changed (see the paths in `auto-release.yaml`). Changes to documentation, tests or workflows alone do not release.
 
 | Commit prefix | Version bump |
 |---------------|--------------|
 | `feat:` | minor (`0.x.0`) |
-| `fix:`, `perf:` | patch (`0.0.x`) |
-| `feat!:` / `BREAKING CHANGE` | major (`x.0.0`) |
-| `chore:`, `docs:`, `ci:`, etc. | no release |
+| `feat!:` / `BREAKING CHANGE` in the subject | major (`x.0.0`) |
+| any other, including `chore(deps):` | patch (`0.0.x`) |
 
 Once a tag is pushed, the release workflow builds and publishes the Docker image and Helm chart to GHCR, creates a GitHub Release, and opens a PR to update version references in `Chart.yaml` and `README.md`.
 
