@@ -76,14 +76,13 @@ Konkrete Auslöser: identisch zu Abschnitt 3 (neue/geänderte CSS-Klassen, neue 
 
 ### Commit-Format
 
-Dieses Projekt verwendet [Conventional Commits](https://www.conventionalcommits.org/). Jeder Commit-Message-Prefix bestimmt das automatische Versioning:
+Dieses Projekt verwendet [Conventional Commits](https://www.conventionalcommits.org/). Jeder Commit, der Code, Image oder Chart ändert (Pfade siehe `.github/workflows/auto-release.yaml`), erzeugt ein Release; der Prefix bestimmt die Stufe. Reine Doku-, Test- oder Workflow-Änderungen erzeugen keins.
 
 | Prefix | Auswirkung |
 |--------|-----------|
 | `feat:` | Minor-Release |
-| `fix:`, `perf:` | Patch-Release |
-| `feat!:` / `BREAKING CHANGE` | Major-Release |
-| `chore:`, `docs:`, `ci:`, `refactor:` | Kein Release |
+| `feat!:` / `BREAKING CHANGE` in der ersten Zeile | Major-Release |
+| alle anderen, auch `chore(deps):` | Patch-Release |
 
 ### Code-Stil
 
