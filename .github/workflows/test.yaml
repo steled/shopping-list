@@ -50,6 +50,7 @@ jobs:
         uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
+          cache: false
 
       - name: Run golangci-lint
         uses: golangci/golangci-lint-action@v9
@@ -117,6 +118,7 @@ jobs:
         uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
+          cache: false
 
       - name: Download dependencies
         run: go mod download
