@@ -74,7 +74,7 @@ jobs:
         uses: azure/setup-helm@v5
 
       - name: Install yq
-        uses: mikefarah/yq@v4.54.3
+        uses: mikefarah/yq@v4.55.1
 
       - name: Update Chart.yaml versions
         run: |
