@@ -2,9 +2,11 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended",
-    "github>steled/renovate-config"
+    "github>steled/renovate-config",
+    "helpers:pinGitHubActionDigests"
   ],
   "commitMessageAction": "update",
+  "postUpdateOptions": ["gomodTidy"],
   "customManagers": [
     {
       "description": "Track SortableJS version in static/sortable.version",
@@ -63,6 +65,13 @@
       "commitMessagePrefix": "chore(deps):",
       "semanticCommitType": "chore",
       "semanticCommitScope": "deps"
+    },
+    {
+      "description": "Automerge patch updates of actions and shared workflows, only with green checks",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["patch"],
+      "automerge": true,
+      "ignoreTests": false
     }
   ],
   "gomod": {
