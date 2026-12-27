@@ -1,0 +1,57 @@
+name: 🧪 CI
+
+# No path filters here: "✅ CI" is a required check and has to report on every PR.
+# The expensive jobs are skipped unless relevant files changed.
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_call:
+    inputs:
+      ref:
+        type: string
+        default: ''
+      force:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    name: changes
+    uses: steled/github-workflows/.github/workflows/changes.yml@b10e4b4e5af300368ae8f5646103908d1952f691 # v1.0.1
+    with:
+      ref: ${{ inputs.ref }}
+      force: ${{ inputs.force || false }}
+      paths: |
+        main.go
+        internal/
+        templates/
+        static/
+        go.mod
+        go.sum
+        docker/Dockerfile
+        helm/
+        .github/workflows/ci.yml
+
+  go-helm:
+    name: go-helm
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    uses: steled/github-workflows/.github/workflows/ci-go-helm.yml@b10e4b4e5af300368ae8f5646103908d1952f691 # v1.0.1
+    with:
+      chart-path: helm/shopping-list
+      hostname: shopping.example.com
+      ref: ${{ inputs.ref }}
+
+  ci:
+    name: ✅ CI
+    if: always()
+    needs: [changes, go-helm]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail if a job failed or was cancelled
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1

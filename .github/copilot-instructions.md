@@ -81,12 +81,11 @@ helm/shopping-list/         # Helm chart
 
 | File                                      | Trigger                                                    |
 |-------------------------------------------|------------------------------------------------------------|
-| `.github/workflows/test.yaml`             | PR / push to main on relevant paths                        |
-| `.github/workflows/release.yaml`          | `push: tags: v*` or `workflow_dispatch`                    |
-| `.github/workflows/auto-release.yaml`     | push to main → conventional commits → auto-tag             |
-| `.github/workflows/commitlint.yaml`       | all PRs                                                    |
-| `.github/workflows/renovate.yaml`         | schedule Monday midnight (reusable)                        |
-| `.github/workflows/renovate-go-tidy.yml`  | Renovate PRs touching `go.mod`/`go.sum` → `go mod tidy`   |
+| `.github/workflows/ci.yml`                | PRs and before every release (shared workflow)             |
+| `.github/workflows/release.yml`           | push to main, tag `v*`, manual → CI, tag, image and chart  |
+| `.github/workflows/commitlint.yml`        | all PRs                                                    |
+| `.github/workflows/renovate.yml`          | Fridays 02:00 UTC, also runs `go mod tidy`                 |
+| `.github/workflows/update-sortable.yml`   | push to non-main branch touching `static/sortable.version` |
 
 ### Key workflow constraints
 

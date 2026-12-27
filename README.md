@@ -1,6 +1,6 @@
 # 🛒 Shopping List
 
-[![Test](https://github.com/steled/shopping-list/actions/workflows/test.yaml/badge.svg)](https://github.com/steled/shopping-list/actions/workflows/test.yaml)
+[![CI and release](https://github.com/steled/shopping-list/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/steled/shopping-list/actions/workflows/release.yml)
 [![Latest Tag](https://img.shields.io/github/v/tag/steled/shopping-list?label=release)](https://github.com/steled/shopping-list/tags)
 [![Go Version](https://img.shields.io/badge/go-1.22-00ADD8?logo=go)](https://go.dev/)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
@@ -181,21 +181,21 @@ All API endpoints require an authenticated session (cookie set at login).
 
 ## CI/CD
 
-| Workflow                | Trigger                           | Description                                      |
-|-------------------------|-----------------------------------|--------------------------------------------------|
-| `test.yaml`             | Push / PR                         | golangci-lint, hadolint, helm-lint, go test      |
-| `auto-release.yaml`     | Push to `main`                    | Conventional commits → semantic version tag      |
-| `release.yaml`          | Tag `v*` / manual                 | Helm package + GitHub Release + version-refs PR  |
-| `commitlint.yaml`       | PR                                | Enforce Conventional Commits message format      |
-| `renovate.yaml`         | Schedule                          | Automated dependency updates (Go, Docker, Actions, SortableJS) |
-| `renovate-go-tidy.yml`  | Renovate PR touching `go.mod`     | Run `go mod tidy` automatically                  |
-| `update-sortable.yml`   | Push to non-main branch touching `static/sortable.version` | Download matching `Sortable.min.js` and commit to the branch |
+The workflows call the shared ones in [steled/github-workflows](https://github.com/steled/github-workflows).
+
+| Workflow              | Trigger                                  | Description                                      |
+|-----------------------|------------------------------------------|--------------------------------------------------|
+| `ci.yml`              | PR, before every release                 | golangci-lint, hadolint, helm-lint, go test      |
+| `release.yml`         | Push to `main`, tag `v*`, manual         | CI → version tag → image, chart, GitHub Release, version-refs PR |
+| `commitlint.yml`      | PR                                       | Enforce Conventional Commits message format      |
+| `renovate.yml`        | Schedule                                 | Automated dependency updates (Go, Docker, Actions, SortableJS), runs `go mod tidy` |
+| `update-sortable.yml` | Push to non-main branch touching `static/sortable.version` | Download matching `Sortable.min.js` and commit to the branch |
 
 ## Versioning
 
 This project uses [Conventional Commits](https://www.conventionalcommits.org/) and automated semantic versioning.
 
-Pushing to `main` creates a new version tag when code, image or chart changed (see the paths in `auto-release.yaml`). Changes to documentation, tests or workflows alone do not release.
+Pushing to `main` creates a new version tag when code, image or chart changed (see the paths in `release.yml`). Changes to documentation, tests or workflows alone do not release.
 
 | Commit prefix | Version bump |
 |---------------|--------------|
@@ -203,7 +203,7 @@ Pushing to `main` creates a new version tag when code, image or chart changed (s
 | `feat!:` / `BREAKING CHANGE` in the subject | major (`x.0.0`) |
 | any other, including `chore(deps):` | patch (`0.0.x`) |
 
-Once a tag is pushed, the release workflow builds and publishes the Docker image and Helm chart to GHCR, creates a GitHub Release, and opens a PR to update version references in `Chart.yaml` and `README.md`.
+After the tests, the release workflow builds and publishes the Docker image and Helm chart to GHCR, creates a GitHub Release, and opens a PR to update version references in `Chart.yaml` and `README.md`.
 
 ## License
 

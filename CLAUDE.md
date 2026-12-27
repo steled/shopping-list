@@ -76,7 +76,7 @@ Konkrete Auslöser: identisch zu Abschnitt 3 (neue/geänderte CSS-Klassen, neue 
 
 ### Commit-Format
 
-Dieses Projekt verwendet [Conventional Commits](https://www.conventionalcommits.org/). Jeder Commit, der Code, Image oder Chart ändert (Pfade siehe `.github/workflows/auto-release.yaml`), erzeugt ein Release; der Prefix bestimmt die Stufe. Reine Doku-, Test- oder Workflow-Änderungen erzeugen keins.
+Dieses Projekt verwendet [Conventional Commits](https://www.conventionalcommits.org/). Jeder Commit, der Code, Image oder Chart ändert (Pfade siehe `.github/workflows/release.yml`), erzeugt ein Release; der Prefix bestimmt die Stufe. Reine Doku-, Test- oder Workflow-Änderungen erzeugen keins.
 
 | Prefix | Auswirkung |
 |--------|-----------|
